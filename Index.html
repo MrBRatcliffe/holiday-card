@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Holidays Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and playful - a teacher's card to a Year 8 Engineering class
+   IDEA a Christmas tree engineered as a truss, with a holiday "load test" spec panel
+   PICTURE the truss tree building itself member by member, then lights, swinging baubles and a star
+   COLOUR deep pine ground, white ink, gold star, red and summer-sky baubles
+   TYPE Fredoka display + Nunito text
+   LAYOUT laptop: tree left, message right in one screen; phone: tree on top, message below */
+:root{color-scheme:dark;--bg:#0e3b2c;--bg2:#145240;--ink:#ffffff;--soft:#d9eee4;--gold:#f4c64e;--line:#7fd3a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.card{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,56px);padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));background:radial-gradient(circle at 30% 40%,var(--bg2),var(--bg) 70%)}
+.fig{position:relative;width:100%;aspect-ratio:4/5;max-height:86svh;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.msg{max-width:31em}
+.to{font:600 18px/1.3 Fredoka,sans-serif;color:var(--gold);margin:0 0 8px}
+h1{font:600 clamp(42px,6vw,72px)/1.02 Fredoka,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.msg p{margin:0 0 14px;color:var(--soft)}
+.spec{margin:18px 0 6px;border:1px solid rgba(127,211,168,.45);border-radius:10px;padding:12px 16px;background:rgba(0,0,0,.14)}
+.spec h2{font:600 15px/1.2 Fredoka,sans-serif;color:var(--gold);margin:0 0 8px}
+.row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;padding:5px 0;border-top:1px solid rgba(255,255,255,.1)}
+.row:first-of-type{border-top:0}
+.row b{font-weight:700;color:var(--ink);white-space:nowrap}
+.row span{color:var(--soft)}
+.sign{font:500 26px/1.2 Fredoka,sans-serif;color:var(--ink);margin-top:20px}
+.note{margin-top:18px;font-size:14px;color:var(--soft);opacity:.85}
+/* animation */
+.m{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.light{opacity:0;animation:on .3s ease-out forwards,tw 2.4s ease-in-out infinite}
+@keyframes on{to{opacity:1}}
+@keyframes tw{0%,100%{fill-opacity:1}50%{fill-opacity:.3}}
+.lit .light{animation-duration:.3s,.7s}
+.bob{transform-box:view-box;opacity:0;animation:drop .6s ease-out forwards,swing 3.2s ease-in-out infinite}
+@keyframes drop{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@keyframes swing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+.star{transform-box:fill-box;transform-origin:center;scale:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{scale:1}}
+.glow{transform-box:fill-box;transform-origin:center;opacity:0;animation:on .6s forwards,pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.25}}
+.gift{opacity:0;animation:rise .6s ease-out forwards}
+@keyframes rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.m,.light,.bob,.star,.glow,.gift{animation:none;opacity:1;stroke-dashoffset:0;scale:1;translate:0 0}}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px;max-height:58svh}}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="fig" id="fig" role="img" aria-label="A Christmas tree engineered as a truss that builds itself, with fairy lights at every joint, swinging baubles, a gold star and presents underneath"></div>
+  <section class="msg">
+    <p class="to">To my Year 8 Engineering class</p>
+    <h1>Happy Holidays</h1>
+    <p>Thank you for a great time in Engineering. You have measured pushes and pulls, worked out net forces and discovered why bridges stay standing. It has been a pleasure to teach you.</p>
+    <p>I am sorry I could not be with you for our last lesson. I hope you have a safe and happy summer break.</p>
+    <div class="spec">
+      <h2>Holiday load test</h2>
+      <div class="row"><b>Tension</b><span>0 N - a completely stress-free break</span></div>
+      <div class="row"><b>Forces</b><span>Balanced - plenty of rest and relaxation</span></div>
+      <div class="row"><b>Fun</b><span>Unbalanced, so it keeps speeding up</span></div>
+      <div class="row"><b>Result</b><span>Ready to build great things in 2027</span></div>
+    </div>
+    <p class="sign">Mr Ratcliffe</p>
+    <p class="note">This tree is a truss. Engineers use triangles because they hold their shape under load. Tap the tree to build it again.</p>
+  </section>
+</main>
+
+<script>
+{
+  const fig = document.getElementById('fig');
+  const W = 400, H = 500, top = 70, base = 380, half = 150, rows = 5, cx = 200;
+  const lev = Array.from({length: rows + 1}, (_, i) => {
+    const y = top + (base - top) * i / rows, w = half * i / rows;
+    return {y, l: cx - w, r: cx + w};
+  });
+  const xAt = (i, k) => i === 0 ? cx : lev[i].l + (lev[i].r - lev[i].l) * k / i;
+
+  function build() {
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let members = '', nodes = '', baubles = '';
+    const step = 0.28; // seconds per row of the build
+    const line = (x1, y1, x2, y2, d) => `<line class="m" pathLength="1" style="animation-delay:${d.toFixed(2)}s" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    // trunk first, then build the truss from the bottom up
+    for (let i = rows - 1; i >= 0; i--) {
+      const a = lev[i], b = lev[i + 1], d = 0.3 + (rows - 1 - i) * step;
+      members += line(b.l, b.y, b.r, b.y, d) + line(b.l, b.y, a.l, a.y, d + .1) + line(b.r, b.y, a.r, a.y, d + .1);
+      for (let k = 0; k <= i; k++) {
+        const tx = xAt(i, k), x0 = xAt(i + 1, k), x1 = xAt(i + 1, k + 1);
+        members += line(x0, b.y, tx, a.y, d + .15) + line(x1, b.y, tx, a.y, d + .15);
+      }
+    }
+    const built = 0.3 + rows * step + .4;
+    const cols = ['#f4c64e', '#e5463b', '#5cc6e8', '#ffffff'];
+    lev.forEach((L, i) => {
+      for (let k = 0; k <= i; k++) {
+        const c = cols[Math.floor(rnd() * cols.length)];
+        nodes += `<circle class="light" cx="${xAt(i, k)}" cy="${L.y}" r="5.5" fill="${c}" style="animation-delay:${(built + rnd() * .6).toFixed(2)}s,${(built + rnd() * 2.4).toFixed(2)}s"/>`;
+      }
+      if (i > 0 && i < rows) {
+        for (let k = 0; k < i; k++) {
+          const x = L.l + (L.r - L.l) * (k + .5) / i, len = 16 + rnd() * 14, c = ['#e5463b', '#5cc6e8', '#f4c64e'][(i + k) % 3];
+          const d1 = built + .5 + rnd() * .6, d2 = -rnd() * 3.2;
+          baubles += `<g class="bob" style="transform-origin:${x}px ${L.y}px;animation-delay:${d1.toFixed(2)}s,${d2.toFixed(2)}s">
+            <line x1="${x}" y1="${L.y}" x2="${x}" y2="${L.y + len}" stroke="#d9eee4" stroke-width="1"/>
+            <circle cx="${x}" cy="${L.y + len + 7}" r="8" fill="${c}"/>
+            <circle cx="${x - 2.5}" cy="${L.y + len + 4.5}" r="2.4" fill="#fff" opacity=".55"/></g>`;
+        }
+      }
+    });
+    const star = (x, y, R, r) => Array.from({length: 10}, (_, i) => {
+      const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R;
+      return `${(x + d * Math.cos(a)).toFixed(1)},${(y + d * Math.sin(a)).toFixed(1)}`;
+    }).join(' ');
+    const present = (x, w, h, c, rib, d) => `<g class="gift" style="animation-delay:${d}s">
+      <rect x="${x}" y="${460 - h}" width="${w}" height="${h}" rx="3" fill="${c}"/>
+      <rect x="${x + w / 2 - 4}" y="${460 - h}" width="8" height="${h}" fill="${rib}"/>
+      <rect x="${x}" y="${460 - h + h / 2 - 4}" width="${w}" height="8" fill="${rib}" opacity=".9"/>
+      <path d="M${x + w / 2} ${460 - h} q-14 -14 -18 -2 q4 8 18 2 q14 -14 18 -2 q-4 8 -18 2" fill="none" stroke="${rib}" stroke-width="3"/></g>`;
+    const sd = (built + 1.3).toFixed(2);
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#f4c64e" stop-opacity=".55"/><stop offset="1" stop-color="#f4c64e" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="200" cy="462" rx="175" ry="16" fill="#0a2c21"/>
+      <g class="gift" style="animation-delay:0s"><rect x="186" y="${base}" width="28" height="80" rx="3" fill="#8a5a33"/><rect x="186" y="${base}" width="9" height="80" fill="#a8723f"/></g>
+      <g stroke="#7fd3a8" stroke-width="3" stroke-linecap="round">${members}</g>
+      ${baubles}
+      ${nodes}
+      <circle class="glow" style="animation-delay:${sd}s,${sd}s" cx="200" cy="${top - 6}" r="44" fill="url(#glow)"/>
+      <polygon class="star" style="animation-delay:${sd}s" points="${star(200, top - 6, 26, 11)}" fill="#f4c64e" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/>
+      ${present(70, 64, 46, '#e5463b', '#f4c64e', (built + 1.8).toFixed(2))}
+      ${present(262, 70, 38, '#5cc6e8', '#ffffff', (built + 2.0).toFixed(2))}
+      ${present(140, 40, 30, '#f4c64e', '#e5463b', (built + 2.2).toFixed(2))}
+    </svg>`;
+  }
+  build();
+  fig.addEventListener('click', build);
+}
+</script>
+
+</body>
+</html>
